@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DogyTag Owner – DT‑0001</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Owner Dashboard Mock für DogyTag DT-0001." />
+  <link rel="icon" href="/assets/img/favicon.png" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="/" aria-label="DogyTag Start">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <strong>DogyTag</strong>
+          <span>Owner‑Dashboard (Mock)</span>
+        </div>
+      </a>
+      <div class="cta">
+        <a class="btn" href="/dogytag/DT-0001/">Finder‑Seite</a>
+        <a class="btn primary" href="/"><span class="dot"></span>Zur Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap heroGrid">
+        <div class="card heroLeft">
+          <div class="badgeRow">
+            <div class="badge"><i></i> Gerät: DT‑0001</div>
+            <div class="badge"><i></i> Status: ONLINE (Demo)</div>
+            <div class="badge"><i></i> Privacy: P1</div>
+          </div>
+
+          <h1>Owner‑Kontrolle</h1>
+          <p class="sub">
+            Hier stellst du Privacy‑Level, Kontaktbuttons und Notfall‑Optionen ein. Das ist UI‑Mock – aber die Struktur ist produktreif.
+          </p>
+
+          <div class="points">
+            <div class="pill"><strong>Privacy‑Level</strong><span>P0 minimal · P1 Standard · P2 Notfall</span></div>
+            <div class="pill"><strong>Booster‑Regeln</strong><span>Timeout/no hits → GNSS/LTE‑Burst (rate‑limited)</span></div>
+            <div class="pill"><strong>Geofence‑Score</strong><span>Beacons + Gateway‑Hits ± Bewegung</span></div>
+          </div>
+
+          <div class="heroActions">
+            <button class="btn primary" type="button" onclick="alert('Mock: Privacy auf P2 schalten')"><span class="dot"></span>Privacy → P2</button>
+            <button class="btn" type="button" onclick="alert('Mock: Booster manuell triggern')">Booster triggern</button>
+            <a class="btn" href="/dogytag/DT-0001/">Finder ansehen</a>
+          </div>
+
+          <img class="heroImg" src="/assets/img/diagram_hybrid.jpg" alt="Hybrid Diagramm" />
+        </div>
+
+        <aside class="card heroRight">
+          <div class="box">
+            <div class="kpi">Letztes Gateway‑Signal (Demo)</div>
+            <div class="val">-84 dBm</div>
+            <div style="margin-top:8px;color:rgba(234,240,255,.78);font-size:13px;line-height:1.55">
+              Zeit: 12:43 · Gateway: HOME‑GW‑01 · Hint: “zuletzt zuhause gesehen”
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="kpi">Finder‑Landingpage</div>
+            <div style="margin-top:10px; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,'Liberation Mono','Courier New', monospace; font-size:12px; color:rgba(234,240,255,.85)">
+              /dogytag/DT-0001/
+            </div>
+            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn primary" href="/dogytag/DT-0001/"><span class="dot"></span>Öffnen</a>
+              <button class="btn" type="button" onclick="alert('Mock: QR/NFC neu generieren')">QR/NFC rotieren</button>
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="kpi">Kontaktwege (Demo)</div>
+            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+              <button class="btn" type="button" onclick="alert('Mock: Tel aktivieren/deaktivieren')">Telefon</button>
+              <button class="btn" type="button" onclick="alert('Mock: WhatsApp aktivieren/deaktivieren')">WhatsApp</button>
+              <button class="btn" type="button" onclick="alert('Mock: E-Mail aktivieren/deaktivieren')">E‑Mail</button>
+            </div>
+            <div style="margin-top:10px;color:rgba(234,240,255,.70);font-size:12px;line-height:1.55">
+              In echt: Buttons abhängig von P‑Level und Anti‑Abuse Policies.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot">
+        <div style="font-size:12px;color:rgba(234,240,255,.62)">Owner‑Dashboard DT‑0001 · Demo · © <span data-year></span> DogyTag</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap">
+          <a href="/">Hauptseite</a>
+          <a href="/dogytag/DT-0001/">Finder</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

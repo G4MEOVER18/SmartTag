@@ -1,0 +1,22 @@
+Category,RefDes,Qty,Description,Manufacturer,MPN,Package,Notes
+USB-C,J1,1,USB Type‑C Receptacle; mid‑mount (Endprodukt) / top‑mount (Prototyp Option),Generic,USB-C-16P-MIDMOUNT,USB-C mid-mount,Pick a mechanically robust part with through-hole shell tabs; add ESD/TVS
+USB-C,Rcc1;Rcc2,2,USB‑C CC resistors 5.1k (Rd) for sink,Yageo/Generic,5.1k 1% 0402,0402,Place near USB-C CC pins
+ESD,D1,1,USB ESD protection array (D+/D−) + VBUS TVS,Littelfuse/TPD/Generic,USBLC6-2SC6 (example),SOT-23-6/DFN,Choose low-capacitance for D+/D−; VBUS TVS separate if preferred
+Charger,U1,1,Li‑Ion/LiPo 1‑cell charger with Power‑Path (Load Sharing),Texas Instruments,BQ24074,QFN-16,Recommended for simultaneous run+charge; set ICHG ~500–700 mA for 1000 mAh
+Charger,Rprog,1,Charge current set resistor (per datasheet),Generic,calc,0402,Value per BQ24074 datasheet and target ICHG
+Power,U2,1,3.3V low‑Iq LDO regulator,Texas Instruments,TPS7A02,DFN,Ultra-low quiescent current; ensure dropout adequate for VBAT range
+Power,C*,8,Decoupling capacitors (0.1uF / 1uF / 4.7uF),Murata/TDK,X5R/X7R,0402/0603,Place tight to IC pins; follow datasheets
+Power,U3,1,High‑side load switch for Booster power gating,Texas Instruments,TPS22910A,SOT-23-5/DFN,Cuts Booster VBAT fully when off
+Battery,J2,1,LiPo connector (Proto) OR spot-weld pads (Endprodukt),JST/Generic,JST‑PH‑2 (proto),2-pin,Endprodukt: avoid tall connector; use pads + strain relief
+Sense,Rdiv1;Rdiv2,2,VBAT sense divider (gated),Generic,calc,0402,Divider enabled only during measurement
+Sense,Q1,1,N‑MOSFET to gate VBAT divider (or load switch),Diodes Inc./AO,AO3400A (example),SOT-23,Gate from MCU pin VBAT_SENSE_EN
+Core,U4,1,LoRa+BLE module,RAKwireless,RAK4631,Module,Endprodukt: reflow-solder; Prototyp: socket/headers
+RF,J3,1,u.FL / IPEX RF connector for 868 MHz LoRa antenna,Hirose/Generic,U.FL,u.FL,Place at PCB edge; keep RF trace short; stitch vias
+Sensor,U5,1,Ultra‑low‑power accelerometer (IMU),STMicroelectronics,LIS2DW12,LGA-12,Wake-on-motion interrupt to MCU
+UI,SW1,1,Tactile button (pair/find),C&K/Generic,KMR2 (example),SMD,Debounce in firmware; ESD optional
+UI,D2,1,Status LED,Osram/Generic,Green 0402,0402,Use high-value resistor to reduce drain
+UI,Rled,1,LED resistor,Generic,calc,0402,Start 10k–33k depending brightness
+Audio,BZ1,1,Piezo transducer; flat SMD,Murata/TDK/Generic,7–12mm SMD Piezo,SMD,Tune 2–4 kHz; duty-cycle limited
+Audio,Q2,1,N‑MOSFET low‑side driver for piezo,Diodes Inc./AO,AO3400A (example),SOT-23,Add gate resistor ~100Ω optional
+Audio,Rgate,1,Gate resistor (optional),Generic,100Ω,0402,Helps EMI; reduces ringing
+Booster IF,J4,1,FPC connector / mezzanine connector to Booster board (optional),Hirose/Amphenol,0.5mm FPC 6–10pin,FPC,Signals: UART TX/RX; BOOST_EN; BOOST_DONE; GND; VBAT

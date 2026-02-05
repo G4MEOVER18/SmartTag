@@ -1,0 +1,190 @@
+
+
+
+
+Teammitglieder einladen
+
+DogyTag
+
+20 Dateien
+
+
+ChatGPT kann Fehler machen. OpenAI verwendet keine Daten aus dem Arbeitsbereich YaCo Thinklabs zum Trainieren seiner Modelle.
+
+Standard
+Lege fest, in welchem Stil und Tonfall ChatGPT dir antwortet. Das wirkt sich nicht auf die Fähigkeiten von ChatGPT aus.
+Wähle zusätzlich zu deinem Basisstil und -tonfall weitere Anpassungen aus.
+
+Standard
+
+Standard
+
+Mehr
+
+Standard
+Individuelle Hinweise
+Antworte ausführlich, verhindere Fehler, Prüfe codes nach jeder Korrektur erneut auf fehler, erkläre anweisungen und schlussvolgerungen, bringe schritt für schritt anleitungen, poste codes und dokumente immer auch im chat.
+Nickname
+Wie soll dich ChatGPT ansprechen?
+Beruf
+Informatiker
+Mehr über dich
+Klare antworten, Kritisch
+
+Verwalten
+Gespeicherte Erinnerungen berücksichtigen
+
+Lässt ChatGPT Erinnerungen speichern und beim Antworten berücksichtigen.
+Aufnahmeverlauf referenzieren
+
+Lass ChatGPT die Transkripte und Notizen von Aufnahmen beim Antworten referenzieren.
+ZIP-Inhalte kategorisiert (Stand 24.01.2026, EU868) – DogyTag Projekt:
+
+1) DogyTag_MasterPack.zip (Produkt-/Systemkonzept + Hardware/Code)
+- BOM: BOM_DogyTag_v0x.csv/xlsx.
+- KiCad_v0x: DogyTag_Mainboard.kicad_pcb + Schematics (USB-C/PowerPath/3V3/RAK4631 RF/IMU/UI/Booster-Interface) + DRC_DFM_RULES.txt + README.
+- Code: params.json (State Machine Parameter NORMAL/LOST/NEAR_FIND), gateway.json, gateway_listener.py (Serial RX logging CSV/SQLite + home_lost_hint), install_alpine_gateway.sh, OpenRC service.
+- Portfolio: DogyTag_Portfolio.pdf + Grafiken.
+- Previous_Concept + Produktlinks (Vergleich Endprodukt vs Prototyp, Links).
+
+2) DogyTag_Websitepaket_v0.0.1_DT-0001.zip (statische Website/Demo)
+- Root: index.html (Landing), robots.txt, sitemap.xml, site.webmanifest, README_DEPLOY.txt.
+- assets/: styles.css, app.js, Bilder (hero/diagram_state_machine/diagram_hybrid/og/favicon).
+- dogytag/DT-0001/: Finder-Seite + owner/index.html (Owner-Dashboard Mock).
+- Wichtig: absolute Pfade (/assets/...), Deployment auf Domain-Root; Finder/Owner noindex,nofollow.
+
+3) DogyTag_FinderIdentity_Pack.zip (Finder-Identität QR+NFC, Privacy-by-Design)
+- Spec: DOGYTAG_FINDER_IDENTITY_SPEC_v1.0.txt.
+- Datenmodell: landingpage_fields.json.
+- NFC: ndef_payloads.txt (NDEF URI Payloads).
+- Label-Templates: 25x15 & 35x20 (SVG+PDF, DE/EN) + Demo-QR (qrcode_DT-0001-demo.png).
+- Kernidee: QR/NFC enthält nur URL; Privacy-Level (P0/P1/P2) + Anti-Abuse (Rate limit/Captcha).
+
+4) testphase-lora-docs.zip (Projekt „Testphase LoRa“ – kompakt)
+- README/context.json, 00-Timeline.md.
+- Subsystem-Dokus: Heltec SX1262, LTE+GPS (ROG Ally), Meshtastic V3 Flashing, CubeCell Arduino, Proxmox/noVNC Netzwerk, MQTT Gateway + WLAN-Adapter, ESP8266 WiFi-Fallback (NetworkManager), SX1278 433 Test, 90-Offene-Fragen-TODO.md, Screenshots-Manifest.
+
+5) testphase-lora-docs-expanded.zip (Testphase LoRa – strukturiert + Runbooks)
+- INDEX.md, 00-Timeline.md, 20-Subsysteme/* (wie oben).
+- 10-Runbooks/* (Proxmox Input Tricks, SSH key checks, Debian Interfaces statisch, NetworkManager WiFi-Fallback, Meshtastic ESP32S3 flashing, SX127x SPI debug, Windows LTE/GPS check, GPS Messprotokoll, Arduino Library Isolation).
+- 30-Referenz/* (Glossar, Datenprovenienz, Offene Fragen).
+
+DogyTag / Testphase LoRa – vollständige, sortierte Projekterinnerung (Business-Ready, Stand Jan 2026)
+
+PROJEKTZIEL & LEITIDEE
+- Produkt: DogyTag – abo‑freier Hybrid‑Hundetracker.
+- Leitprinzip: Eskalationskette statt Dauer‑GPS → BLE (Nähe), LoRa EU868 (stromsparende Präsenz/Grobortung), optionaler GNSS+LTE‑M/NB‑IoT Booster nur im LOST‑Fall (burst‑ & rate‑limitiert).
+- Designziele: Energieeffizienz, Privacy‑by‑Design, erklärbare Logik (Score statt Radius‑Geofence), keine Cloud‑Pflicht.
+
+SYSTEMARCHITEKTUR (FINAL GEDACHT)
+- Tracker: BLE + LoRa (SX1262 EU868), Sleep‑first, IMU, optional Booster‑Interface.
+- Home‑Gateway: Linux/PI + SX1262 HAT; hört LoRa‑Pings, loggt RSSI/Zeit, erzeugt Home‑Evidenz.
+- Finder‑Identität: QR+NFC mit URL (keine Daten im Tag), Privacy‑Level serverseitig.
+- UI/Website: statisch (Landing, Finder, Owner‑Mock), noindex/nofollow für Finder/Owner.
+
+STATE MACHINE (KERNLOGIK)
+- States: NORMAL → GEOFENCE_WARN → LOST → NEAR_FIND.
+- Evidenz‑Score (kein klassischer Radius): BLE‑Home verloren, keine Gateway‑Hits > X s, Bewegung.
+- Übergänge stabilitätsgesichert (Warn‑Delay, Recover‑Logik).
+- Booster‑Policy: GNSS/LTE erst nach Lost‑Delay, begrenzte Bursts/Tag.
+
+TESTPHASE LORA (ZWECK)
+- Validierung von Funk/Toolchains, Lernen typischer Fehlerbilder, Architektur‑Abgleich – kein Produktbau.
+
+HARDWARE/TOOLCHAIN‑ERKENNTNISSE (CHRONOLOGISCH KONSOLIDIERT)
+1) Heltec WiFi LoRa (SX1262):
+   - Default‑FW stabil; SX1262 init success; WiFi aus.
+   - GPS: draußen 30–60 s bis Satelliten (Cold Start normal).
+   - Offene UI‑Frage: Channel‑Key, Upstream/Downstream (Meshtastic‑abhängig; bewusst offen).
+2) Meshtastic V3 (ESP32‑S3, 8 MB):
+   - „Kein Port sichtbar“ ≠ tot; Chip‑Detect ok (USB/CDC/Boot‑Thema).
+   - Security‑Modell: Channel Keys ≠ Device Keys ≠ Admin Key; Admin für Remote‑Mgmt nötig.
+   - UI‑Begriff „dxzähler“ ungeklärt (Screenshot fehlt → TODO).
+3) CubeCell (Arduino/Meshtastic):
+   - Arduino IDE mit mehreren LoRa‑Libs nicht reproduzierbar → Toolchain‑Isolation Pflicht.
+   - Entscheidung: PlatformIO oder Arduino‑CLI mit projektbezogenen Libs; Libs NICHT löschen.
+   - Batterie: 1/2 AA = Bauform; typisch ER14250 (3.6 V Li‑SOCl₂). CR2 passt mechanisch/elektrisch oft nicht.
+4) Heltec Wireless Tracker v1.2 + SX1278 (433 MHz):
+   - Fehler: Reg 0x42 = 0xFF, LoRa.begin fail → SPI/Wiring/CS/RST/DIO0/3V3‑Problem (kein SW‑Bug).
+   - BT→UART bewusst offen (Firmware‑Kontext fehlte).
+5) Proxmox/noVNC/SSH/Netz:
+   - noVNC: kein „Enter ohne Ausführen“; Here‑Docs/Line‑Continuation nutzen.
+   - SSH: Fingerprints vergleichen; korrekte Permissions.
+   - IP‑Änderung vorsichtig; Proxmox‑Console als Rettungsanker.
+6) NetworkManager WiFi‑Fallback:
+   - Patch schlug fehl, da Script nicht existierte → erst finden, dann patchen.
+7) Gateway WLAN‑Adapter:
+   - TP‑Link Archer T3 Plus (Realtek) stabil als Client; kein Hosted Network/Soft‑AP.
+
+FINDER‑IDENTITÄT (FINAL ENTSCHEIDEN)
+- QR/NFC enthält nur URL; Public ID nicht erratbar.
+- Privacy‑Level: P0 (Formular), P1 (Buttons), P2 (Notfall‑Kontakt).
+- Kein dauerhaftes Datenleck.
+
+WEBSITEPAKET v0.0.1 (BEDEUTUNG)
+- Architektur‑ & UX‑Proof (Finder/Owner‑Flows, State‑Visualisierung).
+- Absolute Pfade; Deployment auf Domain‑Root; noindex/nofollow für Privacy‑Seiten.
+
+GATEWAY (PROTOTYP)
+- Serial Listener loggt RX‑Events (CSV/SQLite), erzeugt home_lost_hint.
+- Noch offen: MQTT‑Broker/Topics/Auth/TLS (klar als TODO).
+
+OFFENE PUNKTE (EXPLIZIT)
+- Meshtastic UI‑Details (Channel‑Key, Up/Down, „dxzähler“).
+- Finales Tracker‑FW & Booster‑FW.
+- Reproduzierbarer CubeCell‑Build.
+- MQTT‑Architektur.
+- LTE‑Modem Modell/Treiber/GPS‑COM/NMEA‑Doku.
+
+PROJEKTSTAND (EHRLICH)
+- Fertig gedacht: Architektur, States, Privacy, Finder‑Flow, Energie‑Strategie.
+- Prototypisch: Gateway‑SW, Website‑Mock, Hardware‑Tests.
+- Fehlend: Firmware final, Booster, MQTT final.
+
+ZWECK DER ERINNERUNG
+- Verlustfreie Überführung in Business‑ChatGPT; klare Trennung von Fakten, Entscheidungen und TODOs; sofort anschlussfähig für Weiterentwicklung, Onboarding und Planung.
+
+DogyTag/LoRa Projektdaten – vollständige, sortierte Projekterinnerung (Business-Ready, Stand Jan 2026)
+
+PAKETE / INHALTE
+1) testphase-lora-docs.zip + Testphase-LoRa_Dokumentation.md
+- Projekt „Testphase LoRa“ (2026-01-14 bis 2026-01-20): Aufbau/Tests LoRa & Meshtastic + Netzwerk/Gateway + LTE-Modem (ROG Ally) + GPS.
+- Geräte: Heltec WiFi LoRa (SX1262, Default-FW, LoRa init ok), Heltec Wireless Tracker v1.2 (ESP32-S3, SX1278 433 Test), Meshtastic V3 Node (ESP32-S3, 8MB Flash), CubeCell (Arduino/Library Konflikte + Batteriefragen), NodeMCU ESP8266 (Linux NetworkManager WiFi-Fallback), Proxmox/noVNC Setup.
+- Wichtige Fehlerbilder:
+  - SX1278: LoRa.begin fail + Reg 0x42=0xFF => SPI/Wiring/Power/Pinout Problem (CS/RST/DIO0/SPI-Pins/3V3/GND prüfen).
+  - Meshtastic „kein Port“: meist Kabel/Boot-Mode/Treiber/Berechtigungen.
+  - NetworkManager Dispatcher: /etc/NetworkManager/dispatcher.d/90-wifi-fallback-ap fehlt -> Script anlegen + chmod +x.
+- Offene Punkte (TODO): Meshtastic Channel-Keys (Public/Private/Admin) + Upstream/Downstream, „dxzähler“, CubeCell Batterie (1/2 AA Benennung/Marken + warum CR2 nicht passt), reproduzierbarer CubeCell Build (PlatformIO/CLI), Proxmox Netzwerk/IP-Änderung „.80“ final dokumentieren, MQTT-Gateway Architektur (Broker/Topics/Auth), LTE-Modem Modell/Treiber/Tool + GPS COM/NMEA, Bluetooth wieder als UART.
+
+2) DogyTag_MasterPack.zip (Produkt-/Systemkonzept + Hardware/Code)
+- System: Abo-freier Hybrid-Hundetracker „DogyTag“ (BLE + LoRa als Grundbetrieb, optional GNSS+LTE-M/NB-IoT Booster on-demand).
+- Kernmodule: Tracker mit RAK4631 (nRF52840 + SX1262 EU868), Home-Gateway (Raspberry Pi Zero 2 W + Waveshare SX1262-868M HAT), optional Booster (nRF9160).
+- Zustände/Modi (params.json): NORMAL / LOST / NEAR_FIND; Parameter für BLE Advertising, LoRa Ping Interval, Buzzer. Geofence evidenzbasiert (Score-Modell aus BLE home loss + Home-Gateway-Hits + optional Bewegung).
+- Gateway-Software: gateway_listener.py (pyserial) loggt RX Events in CSV (daily rotate) + optional SQLite; erzeugt „home_lost_hint“ wenn > home_lora_hit_loss_s kein Hit.
+- Install: install_alpine_gateway.sh + OpenRC Service (dogytag-gateway).
+- Hardware: BOM_DogyTag_v0x (USB-C, ESD, BQ24074 Charger/PowerPath, TPS7A02 LDO, Load switch TPS22910A, RAK4631, u.FL, IMU LIS2DW12, Button/LED/Piezo, Booster-Interface).
+- KiCad Skeleton v0.x: Sheet-Aufteilung, DRC/DFM Regeln (4-Layer, RF/USB/Power Guidelines), Fokus auf 2 Varianten: Endprodukt (IP68, mid-mount USB-C, fest verlötet) vs Prototyp (top-mount USB-C, steckbar).
+- Portfolio PDF: „Konzeptstand“ beschreibt Architektur, IP68/Proto Unterschiede, nächste Schritte (BOM verfeinern, GPIO mapping, KiCad placement).
+
+3) DogyTag_FinderIdentity_Pack.zip (Finder-Identität QR+NFC)
+- Spezifikation v1.0: QR + NFC (NDEF URI) führt auf Landingpage (keine privaten Daten im Tag). URL Schema: https://ameseder.com/dogytag/<DEVICE_ID>?mode=finder (+ owner). DEVICE_ID soll nicht erratbar sein.
+- Privacy-Level: P0 (max privacy, nur Formular/Relay), P1 (Standard: tel:/WhatsApp/SMS ohne „Datenleck“), P2 (offen). Anti-Abuse: Rate limit, Captcha on submit.
+- Enthalten: label templates (25x15, 35x20, DE/EN), demo QR, ndef_payloads.txt, landingpage_fields.json (Datenmodell).
+
+4) DogyTag_Websitepaket_v0.0.1_DT-0001.zip (Website/Demo)
+- Statisches Websitepaket v0.0.1 „Versuch 001“ für DogyTag.ch.
+- Enthält: Hauptlandingpage (/index.html) + Finder-Demo (/dogytag/DT-0001/) + Owner-Dashboard Mock (/dogytag/DT-0001/owner/), assets (CSS/JS/Bilder), sitemap/robots/webmanifest.
+- Ziel-URL Finder: https://DogyTag.ch/dogytag/DT-0001; absolute Pfade (/assets/...) => Deployment muss auf Domain-Root.
+- Finder/Owner Seiten haben noindex,nofollow (Demo/Privacy).
+
+PROJEKTSTAND (Inference)
+- DogyTag: Konzept und Systemarchitektur sind weit (Portfolio, Website Demo, Finder-Identity Spec). Hardware ist in v0.x Planungs-/Vorbereitungsphase (BOM + KiCad Skeleton + Regeln), Gateway-Software existiert als lauffähiger Prototyp (serial listener + logging + service install). Firmware für Tracker/Booster ist noch nicht im Pack (nur Parameter/State-Design).
+- Testphase LoRa: parallele Experimentier-/Lernspur mit Heltec/Meshtastic/ESP32-S3; zeigt aktuelle Blocker (Keys/UI Verständnis, SX1278 Wiring, CubeCell Toolchain, Gateway/MQTT Details, LTE/GPS Dokumentation).
+
+WICHTIGE KONSTANTEN
+- Region: EU868.
+- Geofence home loss Default: BLE 45s, LoRa hit loss 180s; Booster: GPS arm after lost 900s; GPS bursts max 12/day.
+- Gateway Default config: gw-01-home, /dev/ttyS0, 9600 baud, logs + SQLite enabled.
+
+
+Alle löschen

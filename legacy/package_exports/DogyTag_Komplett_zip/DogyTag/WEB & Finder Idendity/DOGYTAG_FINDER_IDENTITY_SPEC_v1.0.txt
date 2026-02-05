@@ -1,0 +1,119 @@
+DOGYTAG – Finder Identity (QR + NFC/RFID) – Spezifikation v1.0
+=============================================================
+
+Ziel
+----
+Ein Finder soll den Hund ohne App-Zwang und ohne Preisgabe sensibler Daten sofort kontaktieren können.
+Dazu erhält jedes DogyTag-Gerät am Gehäuse:
+- QR-Code (scannbar mit jeder Kamera)
+- NFC-Tag (tap-to-open, NDEF URL)
+- optional RFID-Tag (nur ID/Verweis; NFC ist in der Praxis wichtiger)
+
+Wichtig: QR/NFC sollen NICHT direkt private Daten (Adresse) tragen, sondern auf eine Landingpage führen.
+So bleiben Daten änderbar, und du kannst Zugriffe/Spam minimieren.
+
+1) URL-Schema (Single Source of Truth)
+--------------------------------------
+Empfohlene Struktur (Beispiel):
+  https://ameseder.com/dogytag/<DEVICE_ID>
+
+DEVICE_ID
+- kurz, robust, ohne Sonderzeichen
+- z.B. DT-0001-8F3A oder DT-A1B2C3D4 (8–12 Zeichen + Check)
+- soll nicht erratbar sein (keine einfache Zählung ohne Salt)
+- optional: zusätzlich einen "PIN" für Halter-Login zur Änderung von Daten
+
+Empfohlene Erweiterungen:
+- Finder-Modus (keine Authentifizierung nötig):
+  https://ameseder.com/dogytag/<DEVICE_ID>?mode=finder
+- Admin/Owner-Modus (PIN/Login):
+  https://ameseder.com/dogytag/<DEVICE_ID>?mode=owner
+
+2) Landingpage-Inhalt (Finder-Ansicht)
+--------------------------------------
+Pflicht:
+- "Hund gefunden?" (klarer Header)
+- 1–3 Kontakt-Buttons (konfigurierbar):
+  - Anrufen
+  - SMS/WhatsApp
+  - E-Mail
+- Optionales Formular:
+  - "Standort teilen" (GPS-Koordinate aus Browser; freiwillig)
+  - Nachricht
+  - Foto Upload (optional; Spam-Risiko)
+- Kurzanleitung:
+  - "Bitte Hund sichern, Wasser anbieten, nicht füttern ohne Rücksprache"
+
+Optional:
+- "Tierarzt / Polizei / Tierschutz" Notfallhinweis
+- "Belohnung" (optional, wenn du willst)
+- "Sprachumschalter" (DE/EN)
+
+3) Privacy-Optionen (Owner konfiguriert)
+----------------------------------------
+Level P0 (Max Privacy):
+- Nur Kontaktformular (keine Telefonnummer sichtbar)
+- Optional: anonyme Weiterleitung (E-Mail Relay)
+
+Level P1 (Standard, empfohlen):
+- Telefonbutton zeigt Nummer erst beim Klick (tel:)
+- Zusätzlich WhatsApp/SMS
+- Kein Name/Adresse öffentlich
+
+Level P2 (Offen):
+- Telefonnummer + Name (ohne Adresse)
+
+Hinweis: P1 ist der beste Kompromiss (schnell + wenig Datenleck).
+
+4) NFC-Tag: NDEF Payload
+------------------------
+NFC schreibt man als NDEF-Record:
+- Record Type: URI
+- URI: https://ameseder.com/dogytag/<DEVICE_ID>?mode=finder
+
+Kompatibilität:
+- iPhone/Android: öffnet URL direkt
+- Empfohlen: NFC-Tag NTAG213/215/216 (13.56 MHz)
+
+RFID (optional):
+- Wenn du zusätzlich RFID willst: nur ID oder URL-Hash.
+- Smartphones können 125 kHz i.d.R. nicht lesen; 13.56 MHz NFC ist sinnvoller.
+
+5) Gehäuse-Beschriftung (Textvorschlag)
+---------------------------------------
+Kurze, robuste Beschriftung (Laser/UV-Druck):
+  DOGYTAG • FOUND DOG?
+  Scan QR or Tap NFC
+  ID: <DEVICE_ID>
+  ameseder.com/dogytag
+
+Alternative (DE):
+  HUND GEFUNDEN?
+  QR scannen oder NFC antippen
+  ID: <DEVICE_ID>
+
+6) QR Code Payload
+------------------
+QR enthält identische URL wie NFC:
+  https://ameseder.com/dogytag/<DEVICE_ID>?mode=finder
+
+7) Anti-Missbrauch (empfohlen)
+------------------------------
+- Rate limiting pro IP/Device
+- Captcha erst NACH dem Klick auf "Nachricht senden" (nicht beim Öffnen)
+- Server-Logs: Datum/Uhrzeit + grobe Region, keine Überwachung, nur Abuse-Prevention
+- Optional: "Call masking" über Relay-Dienst, wenn du maximale Privatsphäre willst
+
+8) Produktion: Tag-Auswahl & Montage
+------------------------------------
+- NFC Sticker/Insert innen im Gehäuse (IP68: geschützt)
+- QR + Text außen: Lasergravur oder UV-Druck + Klarlack
+- Optional: redundanter QR innen (falls außen beschädigt)
+
+Dateien in diesem Paket
+-----------------------
+- label_template_35x20mm.svg / .pdf   (Gehäuse-Label groß)
+- label_template_25x15mm.svg / .pdf   (Gehäuse-Label klein)
+- qrcode_DT-0001-demo.png             (Beispiel QR)
+- ndef_payloads.txt                   (Beispiel NFC Inhalte)
+- landingpage_fields.json             (Datenmodell für Backend/App)

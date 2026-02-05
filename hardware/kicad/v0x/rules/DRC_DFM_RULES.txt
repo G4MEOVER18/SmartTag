@@ -1,0 +1,23 @@
+DRC/DFM RULES (Kurzfassung)
+==========================
+Board: 4-Layer, 1.0mm (empfohlen), FR4, ENIG optional
+
+Standard-Regeln:
+- Min track: 0.15mm
+- Min clearance: 0.15mm
+- Min via drill: 0.30mm
+- Min via annular ring: 0.15mm
+- Solder mask: Standard, keine Maskenöffnungen unter u.FL Groundpad, wenn nicht nötig
+
+RF:
+- 50Ω CPW/microstrip nach Stackup; Fertiger-Calculator nutzen
+- GND plane (L2) ununterbrochen
+- Stitching vias alle 2–3mm an RF-Kante
+
+USB-C:
+- D+/D- differential, kurz, symmetrisch, ESD nahe Connector
+
+Power:
+- VBAT breite Traces (>=0.5mm wo sinnvoll)
+- Charger thermisch an GND anbinden, Thermal vias
+

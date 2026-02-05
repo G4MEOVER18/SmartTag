@@ -1,0 +1,44 @@
+{
+  "region": "EU868",
+  "modes": {
+    "NORMAL": {
+      "ble_adv_ms": 1500,
+      "ble_connectable": false,
+      "lora_ping_s": 600,
+      "buzzer_enabled": false
+    },
+    "LOST": {
+      "ble_adv_ms": 300,
+      "ble_connectable": true,
+      "lora_ping_s": 45,
+      "buzzer_enabled": false
+    },
+    "NEAR_FIND": {
+      "ble_adv_ms": 150,
+      "ble_connectable": true,
+      "lora_ping_s": 300,
+      "buzzer_enabled": true
+    }
+  },
+  "geofence": {
+    "home_ble_loss_s": 45,
+    "home_lora_hit_loss_s": 180,
+    "geofence_warn_s": 20,
+    "trip_score_required": 2,
+    "evidence": {
+      "ble_home_lost_points": 1,
+      "home_gateway_hit_lost_points": 1,
+      "motion_and_ble_lost_bonus_points": 1
+    }
+  },
+  "booster": {
+    "gps_arm_after_lost_s": 900,
+    "gps_burst_min_interval_s": 600,
+    "gps_nohit_trigger_s": 2700,
+    "gps_max_bursts_per_day": 12
+  },
+  "logging": {
+    "csv_rotate_daily": true,
+    "keep_days": 30
+  }
+}

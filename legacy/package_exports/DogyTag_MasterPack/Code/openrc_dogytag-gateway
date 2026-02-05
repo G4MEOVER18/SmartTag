@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+name="dogytag-gateway"
+description="DogyTag LoRa Gateway Listener"
+command="/usr/bin/python3"
+command_args="/opt/dogytag_gateway/bin/gateway_listener.py /opt/dogytag_gateway/config/gateway.json"
+command_background="yes"
+
+depend() {
+  need net
+  after firewall
+}
+
+start_pre() {
+  checkpath --directory --mode 0755 /opt/dogytag_gateway/logs
+}

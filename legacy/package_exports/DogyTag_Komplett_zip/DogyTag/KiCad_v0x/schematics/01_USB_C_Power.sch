@@ -1,0 +1,1 @@
+PLACEHOLDER: 01_USB_C_Power.sch

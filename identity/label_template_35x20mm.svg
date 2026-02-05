@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="35mm" height="20mm" viewBox="0 0 35 20">
+  <rect x="0.5" y="0.5" width="34" height="19" rx="1.2" ry="1.2" fill="none" stroke="black" stroke-width="0.5"/>
+  <!-- QR placeholder -->
+  <rect x="17" y="1" width="18" height="18" fill="none" stroke="black" stroke-width="0.4" stroke-dasharray="1,1"/>
+  <text x="26.0" y="10.0" text-anchor="middle" dominant-baseline="middle" font-size="2.2" font-family="Arial">QR</text>
+
+  <!-- Text block -->
+  <text x="2" y="4" font-size="3.2" font-family="Arial" font-weight="bold">DOGYTAG • FOUND DOG?</text>
+  <text x="2" y="8" font-size="3.6" font-family="Arial" font-weight="bold">FOUND DOG?</text>
+  <text x="2" y="12" font-size="2.6" font-family="Arial">Scan QR or Tap NFC</text>
+  <text x="2" y="14" font-size="2.6" font-family="Arial">ID: &lt;DEVICE_ID&gt;</text>
+  <text x="2" y="17.5" font-size="2.4" font-family="Arial">ameseder.com/dogytag</text>
+
+  <!-- NFC icon hint (simple) -->
+  <path d="M 13.5 16 a 2 2 0 0 1 0 -4" fill="none" stroke="black" stroke-width="0.4"/>
+  <path d="M 14.7 16 a 1.2 1.2 0 0 1 0 -2.4" fill="none" stroke="black" stroke-width="0.4"/>
+  <text x="11" y="18.2" font-size="2.2" font-family="Arial">NFC</text>
+</svg>

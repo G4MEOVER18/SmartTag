@@ -1,0 +1,148 @@
+STONEBOOCK V3 – GESAMTE TODO-LISTE (TXT VERSION)
+=================================================
+
+PHASE 0 – PROJEKTRAHMEN & FUNDAMENT
+-----------------------------------
+0.1 Projektname & Ziel:
+    - Name: StoneBoock V3 – Mineralienanalyse & Datenbank
+    - Ziele: Lokale DB, Web-UI, Analysemodul, Mindat-API, RPi-Integration, ESP32-Displays
+
+0.2 Grundsatz-Entscheide:
+    - Server: Ubuntu
+    - Backend: Python + Flask
+    - DB: SQLite (Start), später MariaDB möglich
+    - Frontend: Flask Templates + Bootstrap
+    - Analyse: OpenCV, optional Google Vision
+    - Externe Quellen: Mindat API, Mineralienatlas nur mit Erlaubnis
+
+PHASE 1 – SERVER-INFRASTRUKTUR
+-------------------------------
+1.1 Ubuntu Server bereitstellen (VM oder Bare Metal)
+1.2 System aktualisieren + Grundpakete installieren
+1.3 Projektverzeichnis erstellen + git init
+1.4 Python Virtualenv einrichten + Grundbibliotheken installieren
+1.5 Backup-Konzept festlegen
+
+PHASE 2 – DATENMODELL & DATENBANKDESIGN
+---------------------------------------
+2.1 Tabellen definieren:
+    - Mineral
+    - Foto
+    - Fundort
+    - MindatCache
+    - AnalyseErgebnis
+2.2 Dokumentation der Felder in DATENMODELL.md
+2.3 ORM-Design vorplanen
+2.4 Namenskonventionen festlegen (OBJ-IDs, Bildpfade)
+
+PHASE 3 – BACKEND-GRUNDGERÜST
+-----------------------------
+3.1 Minimal-Flask-App erstellen („StoneBoock läuft“)
+3.2 SQLAlchemy integrieren
+3.3 DB-Schema erzeugen und testen
+3.4 Testskripte für erste DB-Einträge erstellen
+
+PHASE 4 – WEB-UI BASIS (CRUD)
+-----------------------------
+4.1 Templates + Static-Folder anlegen
+4.2 CRUD-Funktionen:
+    - Liste aller Mineralien
+    - Detailansicht
+    - Neues Mineral
+    - Bearbeiten
+    - Löschen
+4.3 Formulare + Validierung
+4.4 Foto-Upload-Funktion
+4.5 Suche & Filter implementieren
+
+PHASE 5 – ÄHNLICHKEITSSUCHE (V1)
+--------------------------------
+5.1 Regeln definieren:
+    - gleiche Farbe
+    - ähnliche Härte (+/- 1)
+    - gleiche Kristallsystem-Kategorie
+5.2 Backend-Funktion implementieren
+5.3 Ähnliche Objekte im UI anzeigen
+
+PHASE 6 – MINDAT / OPENMINDAT INTEGRATION
+-----------------------------------------
+6.1 Mindat API-Key organisieren
+6.2 Testscript für API-Calls erstellen
+6.3 MindatCache Modell implementieren
+6.4 UI-Button „Daten aus Mindat übernehmen“
+6.5 Vergleichsansicht: Eigene Werte vs. Mindat-Werte
+
+PHASE 7 – MINERALIENATLAS (OPTIONAL)
+------------------------------------
+7.1 Anfrage-E-Mail an Betreiber vorbereiten
+7.2 Auf API-Dokumentation warten
+7.3 Abstraktions-Schicht für externe Quellen anlegen
+7.4 Integration aktivieren (nur wenn offiziell erlaubt)
+
+PHASE 8 – BILDANALYSE OFFLINE (OPENCV)
+--------------------------------------
+8.1 Analyse-Konzept definieren
+8.2 Testskripte:
+    - dominante Farbe
+    - Helligkeit / UV-Reaktion
+8.3 Backend-Analyse bei Upload möglich machen
+8.4 Analyse-Ergebnisse im UI darstellen
+
+PHASE 9 – BILDANALYSE ONLINE (GOOGLE VISION)
+--------------------------------------------
+9.1 Google-Cloud-Projekt + API-Key einrichten
+9.2 Testscript für Vision Labels
+9.3 Backend-Funktion zum Cloud-Analyse-Aufruf
+9.4 UI-Button: „Cloud-Analyse starten“
+9.5 Freikontingent im Auge behalten
+
+PHASE 10 – RASPBERRY PI INTEGRATION
+-----------------------------------
+10.1 RPi als Browser-Client
+10.2 RPi als Upload-Node (REST Upload Endpoint)
+10.3 VPN-/DynDNS-Plan entscheiden:
+     - WireGuard bevorzugt
+10.4 WireGuard installieren und testen
+10.5 DynDNS + Reverse Proxy (optional)
+10.6 Security-Hardening
+
+PHASE 11 – ESP32 DISPLAY-TERMINALS
+-----------------------------------
+11.1 API-Endpunkte für ESP32 definieren:
+     - /api/mineral/<id>/summary
+     - /api/mineral/<id>/image
+     - /api/mineral/random
+11.2 Display-Layout planen (Titel, Bild, Tabelle)
+11.3 Grundgerüst ESP32-Firmware:
+     - WLAN Setup
+     - HTTP GET
+     - JSON Parsen
+     - JPEG anzeigen
+11.4 Navigation (Buttons/Touch)
+11.5 Serielle Debug-Ausgabe
+11.6 Optionale MQTT-Integration
+
+PHASE 12 – AUTHENTIFIZIERUNG & LOGGING
+---------------------------------------
+12.1 Einfaches Login-System
+12.2 Benutzerrollen (Admin/Viewer)
+12.3 Logging:
+     - API-Calls
+     - Logins
+     - Änderungen an Datensätzen
+
+PHASE 13 – DOKUMENTATION
+-------------------------
+13.1 INSTALLATION.md erstellen
+13.2 USAGE.md erstellen
+13.3 Testplan erstellen
+
+PHASE 14 – KI-ERWEITERUNGEN (LANGFRISTIG)
+------------------------------------------
+14.1 Datenbasis für KI vorbereiten
+14.2 Prototyp-KI-Modell trainieren (Transfer Learning)
+14.3 Lokales KI-Modul integrieren (optional REST-API)
+
+=========================================================
+ENDE DER TODO-LISTE
+=========================================================

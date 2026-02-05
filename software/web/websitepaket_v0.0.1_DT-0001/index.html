@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DogyTag – Abo‑freier Hybrid‑Hundetracker</title>
+  <meta name="description" content="DogyTag: Abo‑freier Hybrid‑Hundetracker. LoRa‑Grobortung, BLE‑Feinsuche, optional GNSS/LTE‑M Notfall‑Booster. Finder‑QR/NFC mit Privacy‑Leveln." />
+  <meta property="og:title" content="DogyTag – Abo‑freier Hybrid‑Hundetracker" />
+  <meta property="og:description" content="LoRa · BLE · optional GNSS/LTE‑M. Finder‑QR/NFC mit Privacy‑Leveln." />
+  <meta property="og:image" content="/assets/img/og.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/assets/img/favicon.png" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="/" aria-label="DogyTag Start">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <strong>DogyTag</strong>
+          <span>Abo‑freier Hybrid‑Tracker</span>
+        </div>
+      </a>
+      <nav class="navlinks" aria-label="Navigation">
+        <a href="#system">System</a>
+        <a href="#diagramme">Diagramme</a>
+        <a href="#privacy">Finder‑QR/NFC</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="cta">
+        <a class="btn" href="/dogytag/DT-0001/">Finder‑Demo (DT‑0001)</a>
+        <a class="btn primary" href="#kontakt"><span class="dot" aria-hidden="true"></span>Beta‑Warteliste</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap heroGrid">
+        <div class="card heroLeft">
+          <div class="badgeRow">
+            <div class="badge"><i></i> Hybrid: LoRa + BLE (+ optional GNSS/LTE‑M)</div>
+            <div class="badge"><i></i> Fokus: Energie & Privacy</div>
+            <div class="badge"><i></i> Kein Abo‑Zwang</div>
+          </div>
+
+          <h1>DogyTag findet deinen Hund – ohne Cloud‑Käfig.</h1>
+          <p class="sub">
+            Grobe Ortung über <b>LoRa‑Gateways</b>, Feinsuche per <b>BLE “Heiß‑Kalt / Radar”</b> – und ein optionaler
+            <b>Notfall‑Booster</b> (GNSS + LTE‑M/NB‑IoT) nur dann, wenn’s wirklich zählt.
+          </p>
+
+          <div class="points">
+            <div class="pill"><strong>Sleep‑First</strong><span>Tracker schläft so viel wie möglich – und funkt nur smart.</span></div>
+            <div class="pill"><strong>Geofence‑Alarm</strong><span>Evidenz‑Score aus Home‑Beacon + Gateway‑Hits ± Bewegung.</span></div>
+            <div class="pill"><strong>Finder‑Identität</strong><span>QR + NFC → Landingpage mit Privacy‑Leveln.</span></div>
+          </div>
+
+          <div class="heroActions">
+            <a class="btn primary" href="#system"><span class="dot" aria-hidden="true"></span>So funktioniert’s</a>
+            <a class="btn" href="#privacy">Privacy‑Konzept</a>
+            <a class="btn" href="/dogytag/DT-0001/">DT‑0001 öffnen</a>
+          </div>
+
+          <img class="heroImg" src="/assets/img/hero.jpg" alt="DogyTag Konzeptbild (Hero)" />
+        </div>
+
+        <aside class="card heroRight">
+          <div class="box">
+            <div class="kpi">Live‑KPI (UI‑Simulation)</div>
+            <div class="val" id="kMode">NORMAL</div>
+            <div style="margin-top:8px" class="kpi">Evidenz‑Score</div>
+            <div class="val" id="kScore">0.18</div>
+            <div style="margin-top:10px;color:rgba(234,240,255,.78);line-height:1.55;font-size:13px">
+              Das ist bewusst “erklärbar”: Score statt Magie‑Geofence.
+            </div>
+          </div>
+
+          <div class="box">
+            <div class="kpi">Finder‑URL (Ziel)</div>
+            <div style="margin-top:8px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,'Liberation Mono','Courier New', monospace;color:rgba(234,240,255,.85);font-size:12px;line-height:1.6">
+              https://DogyTag.ch/dogytag/DT-0001
+            </div>
+            <div style="margin-top:10px;color:rgba(234,240,255,.70);font-size:12px;line-height:1.55">
+              QR/NFC enthält nur die URL – keine privaten Daten im Klartext.
+            </div>
+          </div>
+
+          <div class="box" id="kontakt">
+            <div class="kpi">Beta‑Warteliste (Mock)</div>
+            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+              <button class="btn primary" type="button" onclick="alert('Mock: später Formular (Email + Device-Interesse).')">
+                <span class="dot" aria-hidden="true"></span>Eintragen
+              </button>
+              <a class="btn" href="/dogytag/DT-0001/owner/">Owner‑Demo</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="system">
+      <div class="wrap">
+        <div class="secTitle">
+          <div>
+            <h2>Hybrid‑Kette statt Dauer‑GPS</h2>
+            <p>Alltag = stromsparend. Suche = praktisch. Ernstfall = präzise – aber kontrolliert (Energie/Kosten/Privacy).</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <article class="tile">
+            <h3>1) LoRa‑Grobortung</h3>
+            <p>Gateways loggen Zeit/RSSI/Standort → Suchgebiet eingrenzen, ohne dauernd GNSS zu verbrennen.</p>
+          </article>
+          <article class="tile">
+            <h3>2) BLE‑Feinsuche</h3>
+            <p>In der Nähe wird BLE zum “Spürhund”: RSSI‑Trend + Pieper/LED → der letzte Meter wird schnell.</p>
+          </article>
+          <article class="tile">
+            <h3>3) Optionaler Booster</h3>
+            <p>Wenn keine Hits / Timeout oder manuell: GNSS‑Fix + LTE‑M/NB‑IoT Burst (rate‑limited). Kein Abo‑Zwang.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagramme">
+      <div class="wrap">
+        <div class="secTitle">
+          <div>
+            <h2>Diagramme</h2>
+            <p>Diese Bilder sind von mir generiert (keine Fremdassets) und können direkt im Portfolio benutzt werden.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="tile">
+            <h3>Firmware State‑Machine</h3>
+            <img class="img" src="/assets/img/diagram_state_machine.jpg" alt="State Machine Diagramm" />
+          </div>
+          <div class="tile">
+            <h3>Hybrid‑Eskalation</h3>
+            <img class="img" src="/assets/img/diagram_hybrid.jpg" alt="Hybrid Eskalation Diagramm" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="secTitle">
+          <div>
+            <h2>Finder‑QR/NFC mit Privacy‑Leveln</h2>
+            <p>Finder sieht nur, was du freigibst: P0–P2, Kontaktbuttons, optional Standort‑Share, Anti‑Abuse.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="tile">
+            <h3>Warum nicht einfach Telefonnummer draufdrucken?</h3>
+            <p>Weil das ein dauerhaftes Datenleck ist. DogyTag nutzt eine Landingpage, die du jederzeit ändern kannst.</p>
+          </div>
+          <div class="tile">
+            <h3>DT‑0001 Demo</h3>
+            <p>Hier siehst du die Finder‑Seite so, wie ein Finder sie per QR/NFC öffnen würde.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn primary" href="/dogytag/DT-0001/"><span class="dot" aria-hidden="true"></span>Finder öffnen</a>
+              <a class="btn" href="/dogytag/DT-0001/owner/">Owner‑Dashboard (Mock)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="secTitle">
+          <div>
+            <h2>FAQ</h2>
+            <p>Kurz, ehrlich, ohne Marketing‑Nebelmaschine.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <div>
+            <div class="acc">
+              <button class="q" type="button"><span>Funktioniert DogyTag überall?</span><i>+</i></button>
+              <div class="a">BLE‑Feinsuche funktioniert immer in der Nähe. LoRa hängt von Gateways ab. Booster ist für den Ernstfall.</div>
+            </div>
+            <div class="acc">
+              <button class="q" type="button"><span>Wie verhindert ihr Fehlalarme?</span><i>+</i></button>
+              <div class="a">Evidenz‑Score statt “magische Distanz”: Home‑Beacon + Home‑Gateway‑Hits ± Bewegung → erst dann eskalieren.</div>
+            </div>
+            <div class="acc">
+              <button class="q" type="button"><span>Was steckt im QR/NFC?</span><i>+</i></button>
+              <div class="a">Nur eine URL zur Finder‑Landingpage. Keine privaten Daten im Klartext auf dem Gerät.</div>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h3>Owner‑Flow (Preview)</h3>
+            <p>Im Paket ist ein Mock‑Owner‑Dashboard enthalten, um Privacy‑Level, Kontaktbuttons und Device‑Status zu zeigen.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn primary" href="/dogytag/DT-0001/owner/"><span class="dot" aria-hidden="true"></span>Owner öffnen</a>
+              <a class="btn" href="/assets/img/og.jpg">OG‑Bild ansehen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="logo" aria-hidden="true" style="width:28px;height:28px;border-radius:10px"></div>
+          <div>
+            <div style="font-weight:950">DogyTag</div>
+            <div style="font-size:12px;color:rgba(234,240,255,.62)">Websitepaket v0.0.1 · Versuch 001</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap">
+          <a href="#system">System</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+          <a href="/dogytag/DT-0001/">DT‑0001</a>
+        </div>
+        <div style="font-size:12px;color:rgba(234,240,255,.62)">
+          © <span data-year></span> DogyTag.ch
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

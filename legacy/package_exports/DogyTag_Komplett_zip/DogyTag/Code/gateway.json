@@ -1,0 +1,10 @@
+{
+  "gateway_id": "gw-01-home",
+  "serial_port": "/dev/ttyS0",
+  "baudrate": 9600,
+  "csv_dir": "/opt/dogytag_gateway/logs",
+  "sqlite_path": "/opt/dogytag_gateway/logs/events.sqlite",
+  "use_sqlite": true,
+  "home_mode": true,
+  "home_lora_hit_loss_s": 180
+}

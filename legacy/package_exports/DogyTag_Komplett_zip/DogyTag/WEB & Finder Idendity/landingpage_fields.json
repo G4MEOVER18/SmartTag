@@ -1,0 +1,36 @@
+{
+  "device": {
+    "device_id": "DT-0001-8F3A",
+    "created_at": "YYYY-MM-DD",
+    "status": "active",
+    "notes": "optional"
+  },
+  "owner_profile": {
+    "privacy_level": "P1",
+    "display_name": "optional",
+    "phone": "+41XXXXXXXXX",
+    "email": "owner@example.com",
+    "whatsapp": "+41XXXXXXXXX",
+    "alternate_contact": "optional",
+    "language": [
+      "de",
+      "en"
+    ],
+    "message_relay_enabled": true
+  },
+  "finder_form": {
+    "enable_location_share": true,
+    "enable_message": true,
+    "enable_photo_upload": false,
+    "captcha_on_submit": true
+  },
+  "copy": {
+    "headline_de": "Hund gefunden?",
+    "headline_en": "Found a dog?",
+    "instructions_de": [
+      "Bitte Hund sichern und ruhig bleiben.",
+      "Wasser anbieten, nicht füttern ohne Rücksprache.",
+      "Kontakt über die Buttons unten."
+    ]
+  }
+}

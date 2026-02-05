@@ -1,0 +1,13 @@
+NDEF Payload Examples (URI Records)
+==================================
+
+DEVICE_ID: DT-0001-8F3A
+Finder URL:
+https://ameseder.com/dogytag/DT-0001-8F3A?mode=finder
+
+Owner URL (optional):
+https://ameseder.com/dogytag/DT-0001-8F3A?mode=owner
+
+Notes:
+- Use URI record type for best compatibility.
+- NFC tag type recommendation: NTAG213/215/216 (13.56 MHz)
