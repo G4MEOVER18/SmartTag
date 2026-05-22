@@ -1,4 +1,4 @@
-# DogyTag (privates Mono-Repo)
+# DogyTag
 
 DogyTag ist ein **abo-freies Hybrid-Hundetracker-Konzept**: stromsparender Basisbetrieb (BLE + LoRa EU868) mit optionalem GNSS/LTE-„Booster“ nur im LOST-Fall (burst-/rate-limitiert).
 
