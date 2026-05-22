@@ -1,9 +1,9 @@
 # 06.1 IP-Plan & Rollen
 
-Standard-Gateway: 192.168.0.254
+Standard-Gateway: YOUR_GATEWAY_IP
 
-- Proxmox-Host: 192.168.0.199 (aktuell)
-- StoneBoock-Server: 192.168.0.20
-- KI-CORE-VM: 192.168.0.21
-- KI-Gateway-VM: 192.168.0.25
-- KVM-Pi: 192.168.0.29
+- Proxmox-Host: YOUR_PROXMOX_IP (aktuell)
+- StoneBoock-Server: YOUR_SERVER_IP
+- KI-CORE-VM: YOUR_SERVER_IP
+- KI-Gateway-VM: YOUR_SERVER_IP
+- KVM-Pi: YOUR_SERVER_IP
