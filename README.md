@@ -17,6 +17,16 @@ Dieses Repo ist ein **verlustfreier, neu strukturierter Import** aus mehreren ZI
 - Finder/Owner Demo-Seiten haben `noindex,nofollow` (Privacy/Demo).
 - Websitepaket nutzt teilweise absolute Pfade (`/assets/...`) → Deployment auf Domain-Root.
 
+## WebUI Screenshots
+
+| Unified Dashboard (Port 8080) | DogyTag Website (Port 8090) |
+|---|---|
+| ![Unified Dashboard](docs/screenshots/webui-unified-dashboard.png) | ![DogyTag Website](docs/screenshots/webui-dogytag-website.png) |
+
+| Admin Panel (Port 3099) | MQTT WebUI v3 (Port 8088) |
+|---|---|
+| ![Admin Panel](docs/screenshots/webui-admin-panel.png) | ![MQTT WebUI v3](docs/screenshots/webui-mqtt-v3.png) |
+
 ## Status (ehrlich)
 - Architektur/States/Privacy/Flow: weit gedacht & dokumentiert.
 - Hardware: KiCad v0x + BOM vorhanden (Konzept-/Planungsstand).
