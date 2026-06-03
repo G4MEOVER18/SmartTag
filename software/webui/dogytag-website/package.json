@@ -1,0 +1,22 @@
+{
+  "name": "dogytag-website",
+  "version": "1.0.0",
+  "description": "DogyTag – Produkt-Website mit Tag-Registrierung, Finder-Seite und Owner-Portal",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "express-session": "^1.19.0",
+    "node-fetch": "^2.7.0",
+    "nodemailer": "^8.0.5",
+    "qrcode": "^1.5.4",
+    "sql.js": "^1.14.1",
+    "uuid": "^9.0.1"
+  }
+}

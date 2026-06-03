@@ -4,28 +4,37 @@ DogyTag ist ein **abo-freies Hybrid-Hundetracker-Konzept**: stromsparender Basis
 
 Dieses Repo ist ein **verlustfreier, neu strukturierter Import** aus mehreren ZIP-Paketen + ChatGPT-Projekt-Erinnerungen.
 
-## Ordnerstruktur (Kurz)
-- `docs/` – Konzept, PDFs, Portfolio, Business-Notizen, Architektur
+## Ordnerstruktur
+- `docs/` – Konzept, PDFs, Portfolio, Business-Notizen, Architektur, Screenshots
 - `hardware/` – BOM + KiCad (v0x) + Booster-Unterlagen
 - `software/gateway/` – Gateway Listener (Serial RX Logging, Service Install)
 - `software/web/` – statische Website/Demo
+- `software/webui/` – Lokale WebUIs (Dashboard, Admin, MQTT Monitor, Website)
 - `identity/` – Finder-Identität (QR+NFC, Label Templates, Datenmodell, NDEF Payloads)
-- `legacy/` – Rohdumps & ältere/duplizierte Pack-Exporte (nichts gelöscht)
+- `legacy/` – Rohdumps & ältere/duplizierte Pack-Exporte
 - `secrets/` – **nicht versioniert** (Keys/Passwörter etc.)
 
 ## Wichtig
 - Finder/Owner Demo-Seiten haben `noindex,nofollow` (Privacy/Demo).
 - Websitepaket nutzt teilweise absolute Pfade (`/assets/...`) → Deployment auf Domain-Root.
+- WebUI-Credentials ausschließlich über Umgebungsvariablen konfigurieren (siehe `software/webui/README.md`).
 
 ## WebUI Screenshots
 
-| Unified Dashboard (Port 8080) | DogyTag Website (Port 8090) |
-|---|---|
-| ![Unified Dashboard](docs/screenshots/webui-unified-dashboard.png) | ![DogyTag Website](docs/screenshots/webui-dogytag-website.png) |
+### Unified Dashboard (Port 8080)
+| Übersicht | Geräteliste | Karte | Raw MQTT |
+|---|---|---|---|
+| ![Overview](docs/screenshots/webui-unified-dashboard.png) | ![Devices](docs/screenshots/webui-unified-devices.png) | ![Map](docs/screenshots/webui-unified-map.png) | ![Raw](docs/screenshots/webui-unified-raw.png) |
 
-| Admin Panel (Port 3099) | MQTT WebUI v3 (Port 8088) |
-|---|---|
-| ![Admin Panel](docs/screenshots/webui-admin-panel.png) | ![MQTT WebUI v3](docs/screenshots/webui-mqtt-v3.png) |
+### DogyTag Website (Port 8090)
+| Home | Registrierung | Finder-Seite |
+|---|---|---|
+| ![Home](docs/screenshots/webui-website-home.png) | ![Register](docs/screenshots/webui-website-register.png) | ![Finder](docs/screenshots/webui-website-finder.png) |
+
+### Admin Panel (Port 3099) & MQTT WebUI v3 (Port 8088)
+| Admin Dashboard | Admin Geräte | Admin Raw | MQTT Home | MQTT Geräte | MQTT Nachrichten |
+|---|---|---|---|---|---|
+| ![Admin](docs/screenshots/webui-admin-dashboard.png) | ![Devices](docs/screenshots/webui-admin-devices.png) | ![Raw](docs/screenshots/webui-admin-raw.png) | ![MQTT](docs/screenshots/webui-mqtt-v3-home.png) | ![Dev](docs/screenshots/webui-mqtt-v3-devices.png) | ![Msg](docs/screenshots/webui-mqtt-v3-messages.png) |
 
 ## Status (ehrlich)
 - Architektur/States/Privacy/Flow: weit gedacht & dokumentiert.
