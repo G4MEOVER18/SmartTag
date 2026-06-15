@@ -45,3 +45,9 @@ Dieses Repo ist ein **verlustfreier, neu strukturierter Import** aus mehreren ZI
 ## Quelle
 - Import aus: `DogyTag.zip`, `DogyTag_MasterPack.zip`, `DogyTag_Websitepaket_v0.0.1_DT-0001.zip`, `DogyTag_FinderIdentity_Pack.zip`, `DogyTag_Hybrid_Concept.zip`, `DogyTag Komplett.zip`
 - plus: `docs/chats/Project_Erinnerungen_Teilweise.txt`
+
+---
+
+## Kontakt
+
+**Entwickler:** Yanis Ameseder · **E-Mail:** [g4me.over.18@gmail.com](mailto:g4me.over.18@gmail.com)
