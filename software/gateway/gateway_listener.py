@@ -170,19 +170,19 @@ def parse_frame(raw: bytes):
         elif token.startswith("RSSI="):
             try:
                 rssi = int(token[5:])
-            except:
+            except Exception:
                 pass
         elif token.startswith("SNR="):
             try:
                 snr = float(token[4:])
-            except:
+            except Exception:
                 pass
         elif token.startswith("MODE="):
             mode = token[5:]
         elif token.startswith("BAT="):
             try:
                 bat = int(token[4:])
-            except:
+            except Exception:
                 pass
     return tid, rssi, snr, mode, bat
 
