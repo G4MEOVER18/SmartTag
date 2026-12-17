@@ -1,28 +1,14 @@
 #!/usr/bin/env python3
 # DogyTag Gateway Listener v1 (CSV + SQLite + Home-lost hints)
 # Dependencies: pyserial
-import json
-import os
-import sqlite3
-import sys
-import time
+import json, os, sqlite3, sys, time
 from dataclasses import dataclass
-from datetime import UTC, datetime
-
+from datetime import datetime, timezone
 import serial
 
-
-def iso_now():
-    return datetime.now(UTC).isoformat()
-
-
-def ensure_dir(p):
-    os.makedirs(p, exist_ok=True)
-
-
-def day_stamp():
-    return datetime.now(UTC).strftime("%Y-%m-%d")
-
+def iso_now(): return datetime.now(timezone.utc).isoformat()
+def ensure_dir(p): os.makedirs(p, exist_ok=True)
+def day_stamp(): return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 @dataclass
 class Event:
@@ -35,7 +21,6 @@ class Event:
     mode: str | None
     battery: int | None
     raw_hex: str
-
 
 class Store:
     def __init__(self, csv_dir, sqlite_path, use_sqlite):
@@ -64,12 +49,8 @@ class Store:
                     raw_hex TEXT NOT NULL
                 )
             """)
-            conn.execute(
-                "CREATE INDEX IF NOT EXISTS idx_events_ts ON events(timestamp_iso)"
-            )
-            conn.execute(
-                "CREATE INDEX IF NOT EXISTS idx_events_tracker ON events(tracker_id)"
-            )
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_events_ts ON events(timestamp_iso)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_events_tracker ON events(tracker_id)")
             conn.commit()
         finally:
             conn.close()
@@ -87,9 +68,7 @@ class Store:
         new_file = not os.path.exists(p)
         with open(p, "a", encoding="utf-8") as f:
             if new_file:
-                f.write(
-                    "timestamp_iso,gateway_id,event_type,tracker_id,rssi,snr,mode,battery,raw_hex\n"
-                )
+                f.write("timestamp_iso,gateway_id,event_type,tracker_id,rssi,snr,mode,battery,raw_hex\n")
             f.write(
                 f"{ev.timestamp_iso},{ev.gateway_id},{ev.event_type},"
                 f"{ev.tracker_id or ''},{ev.rssi if ev.rssi is not None else ''},"
@@ -100,27 +79,13 @@ class Store:
     def _append_sqlite(self, ev: Event):
         conn = sqlite3.connect(self.sqlite_path)
         try:
-            conn.execute(
-                """
+            conn.execute("""
                 INSERT INTO events (timestamp_iso, gateway_id, event_type, tracker_id, rssi, snr, mode, battery, raw_hex)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-                (
-                    ev.timestamp_iso,
-                    ev.gateway_id,
-                    ev.event_type,
-                    ev.tracker_id,
-                    ev.rssi,
-                    ev.snr,
-                    ev.mode,
-                    ev.battery,
-                    ev.raw_hex,
-                ),
-            )
+            """, (ev.timestamp_iso, ev.gateway_id, ev.event_type, ev.tracker_id, ev.rssi, ev.snr, ev.mode, ev.battery, ev.raw_hex))
             conn.commit()
         finally:
             conn.close()
-
 
 class HomeWatcher:
     def __init__(self, gateway_id, home_lora_hit_loss_s, store: Store):
@@ -139,23 +104,11 @@ class HomeWatcher:
         now = time.time()
         for tid, ts in list(self.last_seen.items()):
             if (now - ts) >= self.loss_s and tid not in self.lost_emitted:
-                ev = Event(
-                    timestamp_iso=iso_now(),
-                    gateway_id=self.gateway_id,
-                    event_type="home_lost_hint",
-                    tracker_id=tid,
-                    rssi=None,
-                    snr=None,
-                    mode=None,
-                    battery=None,
-                    raw_hex="",
-                )
+                ev = Event(timestamp_iso=iso_now(), gateway_id=self.gateway_id, event_type="home_lost_hint",
+                           tracker_id=tid, rssi=None, snr=None, mode=None, battery=None, raw_hex="")
                 self.store.append(ev)
-                print(
-                    f"[{ev.timestamp_iso}] HOME LOST HINT tracker={tid} (>{self.loss_s}s no hit)"
-                )
+                print(f"[{ev.timestamp_iso}] HOME LOST HINT tracker={tid} (>{self.loss_s}s no hit)")
                 self.lost_emitted.add(tid)
-
 
 def parse_frame(raw: bytes):
     # Generic ASCII token parsing; replace with HAT-specific parser when known.
@@ -165,27 +118,18 @@ def parse_frame(raw: bytes):
         line = ""
     tid = rssi = snr = mode = bat = None
     for token in line.replace(",", " ").split():
-        if token.startswith("ID="):
-            tid = token[3:]
+        if token.startswith("ID="): tid = token[3:]
         elif token.startswith("RSSI="):
-            try:
-                rssi = int(token[5:])
-            except:
-                pass
+            try: rssi = int(token[5:])
+            except: pass
         elif token.startswith("SNR="):
-            try:
-                snr = float(token[4:])
-            except:
-                pass
-        elif token.startswith("MODE="):
-            mode = token[5:]
+            try: snr = float(token[4:])
+            except: pass
+        elif token.startswith("MODE="): mode = token[5:]
         elif token.startswith("BAT="):
-            try:
-                bat = int(token[4:])
-            except:
-                pass
+            try: bat = int(token[4:])
+            except: pass
     return tid, rssi, snr, mode, bat
-
 
 def main(cfg_path):
     cfg = json.load(open(cfg_path, "r", encoding="utf-8"))
@@ -199,37 +143,21 @@ def main(cfg_path):
     home_loss_s = int(cfg.get("home_lora_hit_loss_s", 180))
 
     store = Store(csv_dir=csv_dir, sqlite_path=sqlite_path, use_sqlite=use_sqlite)
-    watcher = HomeWatcher(
-        gateway_id=gateway_id, home_lora_hit_loss_s=home_loss_s, store=store
-    )
+    watcher = HomeWatcher(gateway_id=gateway_id, home_lora_hit_loss_s=home_loss_s, store=store)
 
     ser = serial.Serial(port=port, baudrate=baud, timeout=1)
-    print(
-        f"[{iso_now()}] DogyTag Gateway {gateway_id} listening on {port} @ {baud} baud"
-    )
+    print(f"[{iso_now()}] DogyTag Gateway {gateway_id} listening on {port} @ {baud} baud")
     try:
         last_tick = time.time()
         while True:
             data = ser.readline()
             if data:
                 tid, rssi, snr, mode, bat = parse_frame(data)
-                ev = Event(
-                    timestamp_iso=iso_now(),
-                    gateway_id=gateway_id,
-                    event_type="rx",
-                    tracker_id=tid,
-                    rssi=rssi,
-                    snr=snr,
-                    mode=mode,
-                    battery=bat,
-                    raw_hex=data.hex(),
-                )
+                ev = Event(timestamp_iso=iso_now(), gateway_id=gateway_id, event_type="rx",
+                           tracker_id=tid, rssi=rssi, snr=snr, mode=mode, battery=bat, raw_hex=data.hex())
                 store.append(ev)
-                if tid:
-                    watcher.mark_seen(tid)
-                print(
-                    f"[{ev.timestamp_iso}] RX tid={tid or '?'} rssi={rssi} mode={mode} rawlen={len(data)}"
-                )
+                if tid: watcher.mark_seen(tid)
+                print(f"[{ev.timestamp_iso}] RX tid={tid or '?'} rssi={rssi} mode={mode} rawlen={len(data)}")
             now = time.time()
             if home_mode and (now - last_tick) >= 1.0:
                 watcher.tick()
@@ -239,9 +167,6 @@ def main(cfg_path):
     finally:
         ser.close()
 
-
 if __name__ == "__main__":
-    cfg = (
-        sys.argv[1] if len(sys.argv) > 1 else "/opt/dogytag_gateway/config/gateway.json"
-    )
+    cfg = sys.argv[1] if len(sys.argv) > 1 else "/opt/dogytag_gateway/config/gateway.json"
     raise SystemExit(main(cfg))
