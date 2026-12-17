@@ -3,12 +3,12 @@ import json
 import os
 import sqlite3
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, render_template, request
 import paho.mqtt.client as mqtt
+from flask import Flask, jsonify, render_template, request
 
 APP_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv("MQTT_WEBUI_DB", APP_DIR / "mqtt_webui.db"))
@@ -35,7 +35,7 @@ db_lock = threading.Lock()
 
 
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def parse_iso_to_epoch(value: str | None) -> int | None:
@@ -174,7 +174,9 @@ def resolve_category_for_topic(topic: str) -> int | None:
     return None
 
 
-def parse_payload(payload_bytes: bytes) -> tuple[str, str | None, dict[str, Any] | None]:
+def parse_payload(
+    payload_bytes: bytes,
+) -> tuple[str, str | None, dict[str, Any] | None]:
     text = payload_bytes.decode("utf-8", errors="replace")
     try:
         parsed = json.loads(text)
@@ -192,12 +194,19 @@ def extract_device_id(topic: str, payload_dict: dict[str, Any] | None) -> str | 
     return None
 
 
-def update_device_state(conn: sqlite3.Connection, topic: str, received_at: str, payload_dict: dict[str, Any] | None) -> None:
+def update_device_state(
+    conn: sqlite3.Connection,
+    topic: str,
+    received_at: str,
+    payload_dict: dict[str, Any] | None,
+) -> None:
     device_id = extract_device_id(topic, payload_dict)
     if not device_id:
         return
 
-    existing = conn.execute("SELECT * FROM device_state WHERE device_id = ?", (device_id,)).fetchone()
+    existing = conn.execute(
+        "SELECT * FROM device_state WHERE device_id = ?", (device_id,)
+    ).fetchone()
     now_epoch = parse_iso_to_epoch(received_at) or 0
 
     last_status_json = existing["last_status_json"] if existing else None
@@ -215,7 +224,11 @@ def update_device_state(conn: sqlite3.Connection, topic: str, received_at: str, 
     last_event_type = existing["last_event_type"] if existing else None
     last_event_severity = existing["last_event_severity"] if existing else None
 
-    payload_compact = json.dumps(payload_dict, ensure_ascii=False) if payload_dict is not None else None
+    payload_compact = (
+        json.dumps(payload_dict, ensure_ascii=False)
+        if payload_dict is not None
+        else None
+    )
     suffix = topic.split("/")[-1] if "/" in topic else topic
 
     if suffix == "status":
@@ -304,9 +317,24 @@ def update_device_state(conn: sqlite3.Connection, topic: str, received_at: str, 
             updated_at=excluded.updated_at
         """,
         (
-            device_id, received_at, online_state, last_status_json, last_telemetry_json, last_gps_json,
-            last_event_json, last_lora_json, last_ble_json, last_wifi_json, last_battery, last_mode,
-            last_lat, last_lon, last_accuracy, last_event_type, last_event_severity, utc_now_iso()
+            device_id,
+            received_at,
+            online_state,
+            last_status_json,
+            last_telemetry_json,
+            last_gps_json,
+            last_event_json,
+            last_lora_json,
+            last_ble_json,
+            last_wifi_json,
+            last_battery,
+            last_mode,
+            last_lat,
+            last_lon,
+            last_accuracy,
+            last_event_type,
+            last_event_severity,
+            utc_now_iso(),
         ),
     )
 
@@ -315,8 +343,10 @@ def refresh_device_online_states() -> None:
     with db_lock:
         conn = get_db()
         try:
-            rows = conn.execute("SELECT device_id, last_seen FROM device_state").fetchall()
-            now_ts = int(datetime.now(timezone.utc).timestamp())
+            rows = conn.execute(
+                "SELECT device_id, last_seen FROM device_state"
+            ).fetchall()
+            now_ts = int(datetime.now(UTC).timestamp())
             for row in rows:
                 last_ts = parse_iso_to_epoch(row["last_seen"]) or now_ts
                 age = max(0, now_ts - last_ts)
@@ -326,7 +356,10 @@ def refresh_device_online_states() -> None:
                     state = "stale"
                 else:
                     state = "offline"
-                conn.execute("UPDATE device_state SET online_state = ? WHERE device_id = ?", (state, row["device_id"]))
+                conn.execute(
+                    "UPDATE device_state SET online_state = ? WHERE device_id = ?",
+                    (state, row["device_id"]),
+                )
             conn.commit()
         finally:
             conn.close()
@@ -345,7 +378,15 @@ def store_message(topic: str, payload_bytes: bytes, retained: bool, qos: int) ->
                 INSERT INTO messages (topic, payload_text, payload_json, received_at, retained, qos, category_id)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
-                (topic, payload_text, payload_json, received_at, int(retained), qos, category_id),
+                (
+                    topic,
+                    payload_text,
+                    payload_json,
+                    received_at,
+                    int(retained),
+                    qos,
+                    category_id,
+                ),
             )
             update_device_state(conn, topic, received_at, payload_dict)
             conn.commit()
@@ -431,7 +472,9 @@ def api_stats():
         conn = get_db()
         try:
             total_messages = conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
-            uncategorized = conn.execute("SELECT COUNT(*) FROM messages WHERE category_id IS NULL").fetchone()[0]
+            uncategorized = conn.execute(
+                "SELECT COUNT(*) FROM messages WHERE category_id IS NULL"
+            ).fetchone()[0]
             top_topics = conn.execute(
                 """
                 SELECT topic, COUNT(*) AS count
@@ -512,7 +555,10 @@ def api_assign_message_category(message_id: int):
     with db_lock:
         conn = get_db()
         try:
-            conn.execute("UPDATE messages SET category_id = ? WHERE id = ?", (category_id, message_id))
+            conn.execute(
+                "UPDATE messages SET category_id = ? WHERE id = ?",
+                (category_id, message_id),
+            )
             conn.commit()
         finally:
             conn.close()
@@ -564,8 +610,13 @@ def api_category_detail(category_id: int):
         with db_lock:
             conn = get_db()
             try:
-                conn.execute("UPDATE messages SET category_id = NULL WHERE category_id = ?", (category_id,))
-                conn.execute("DELETE FROM topic_rules WHERE category_id = ?", (category_id,))
+                conn.execute(
+                    "UPDATE messages SET category_id = NULL WHERE category_id = ?",
+                    (category_id,),
+                )
+                conn.execute(
+                    "DELETE FROM topic_rules WHERE category_id = ?", (category_id,)
+                )
                 conn.execute("DELETE FROM categories WHERE id = ?", (category_id,))
                 conn.commit()
             finally:
@@ -650,7 +701,10 @@ def api_reclassify():
             rows = conn.execute("SELECT id, topic FROM messages").fetchall()
             for row in rows:
                 category_id = resolve_category_for_topic(row["topic"])
-                conn.execute("UPDATE messages SET category_id = ? WHERE id = ?", (category_id, row["id"]))
+                conn.execute(
+                    "UPDATE messages SET category_id = ? WHERE id = ?",
+                    (category_id, row["id"]),
+                )
             conn.commit()
         finally:
             conn.close()
@@ -694,7 +748,9 @@ def api_device_state():
     with db_lock:
         conn = get_db()
         try:
-            row = conn.execute("SELECT * FROM device_state WHERE device_id = ?", (device_id,)).fetchone()
+            row = conn.execute(
+                "SELECT * FROM device_state WHERE device_id = ?", (device_id,)
+            ).fetchone()
         finally:
             conn.close()
 
@@ -703,8 +759,13 @@ def api_device_state():
 
     data = row_to_dict(row)
     for key in [
-        "last_status_json", "last_telemetry_json", "last_gps_json",
-        "last_event_json", "last_lora_json", "last_ble_json", "last_wifi_json"
+        "last_status_json",
+        "last_telemetry_json",
+        "last_gps_json",
+        "last_event_json",
+        "last_lora_json",
+        "last_ble_json",
+        "last_wifi_json",
     ]:
         if data.get(key):
             try:
